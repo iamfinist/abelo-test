@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+namespace App\Repository;
+
+use PDO;
+
 final readonly class CategoryRepository
 {
     private const int LATEST_ARTICLES = 3;

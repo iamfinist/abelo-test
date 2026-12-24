@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+namespace App\Repository;
+
+use PDO;
+
 final readonly class ArticleRepository
 {
     private const int MAX_LIMIT = 100;

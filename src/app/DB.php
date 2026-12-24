@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+namespace App;
+
+use PDO;
+
 final class DB
 {
     private static ?PDO $pdo = null;

@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+namespace App;
+
+use Closure;
+
 final class Router
 {
     /** @var array<string, array{template: string, action: ?Closure}> */

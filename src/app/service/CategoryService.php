@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+namespace App\Service;
+
+use App\Repository\ArticleRepository;
+use App\Repository\CategoryRepository;
+
 final readonly class CategoryService
 {
     private const int PER_PAGE = 3;

@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 require __DIR__ . '/../../vendor/autoload.php';
 
+use App\DB;
+
 $pdo = DB::getPdo();
 
 $images = glob(__DIR__ . '/../../public/assets/images/*') ?: [];

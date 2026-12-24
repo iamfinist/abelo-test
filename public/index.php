@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Controller\ArticleController;
+use App\Controller\CategoryController;
+use App\Controller\HomeController;
+use App\Router;
 use Smarty\Smarty;
 
 $rootDir = dirname(__DIR__);

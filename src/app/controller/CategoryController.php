@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+namespace App\Controller;
+
+use App\DB;
+use App\Repository\ArticleRepository;
+use App\Repository\CategoryRepository;
+use App\Service\CategoryService;
+
 final class CategoryController
 {
     public static function show(): ?array

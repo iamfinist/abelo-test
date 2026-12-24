@@ -2,6 +2,12 @@
 
 declare(strict_types=1);
 
+namespace App\Controller;
+
+use App\DB;
+use App\Repository\ArticleRepository;
+use App\Repository\ArticleViewRepository;
+use App\Service\ArticleService;
 use Ramsey\Uuid\Uuid;
 
 final class ArticleController
