@@ -1,0 +1,11 @@
+{
+    "name": "blogy-landing",
+    "private": true,
+    "scripts": {
+        "build:css": "sass assets/scss/main.scss public/assets/style.css --style=compressed --no-source-map",
+        "watch:css": "sass --watch assets/scss/main.scss:public/assets/style.css"
+    },
+    "devDependencies": {
+        "sass": "^2.3.0"
+    }
+}

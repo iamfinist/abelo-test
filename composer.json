@@ -1,0 +1,10 @@
+{
+    "require": {
+        "php": ">=8.2",
+        "smarty/smarty": "^5.9"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

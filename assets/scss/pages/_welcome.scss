@@ -1,0 +1,25 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.welcome {
+    padding-block: 5rem;
+    text-align: center;
+
+    h1 {
+        max-width: 720px;
+        margin: 0 auto 1rem;
+        font-size: clamp(1.9rem, 4vw, 3rem);
+        line-height: 1.15;
+    }
+
+    p {
+        max-width: 560px;
+        margin: 0 auto;
+        color: $text-muted;
+        font-size: 1.1rem;
+    }
+
+    @include mobile {
+        padding-block: 3.5rem;
+    }
+}

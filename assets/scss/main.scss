@@ -1,0 +1,36 @@
+@use 'abstracts/variables' as *;
+@use 'abstracts/fonts';
+@use 'components/header';
+@use 'components/footer';
+@use 'pages/welcome';
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    font-family: $font;
+    line-height: 1.6;
+    color: $text;
+    background: $bg;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: inherit;
+}
+
+.container {
+    width: min(100% - 2.5rem, $container);
+    margin-inline: auto;
+}

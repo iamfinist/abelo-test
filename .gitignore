@@ -1,0 +1,5 @@
+/vendor/
+/var/
+/node_modules/
+/public/assets/style.css
+.DS_Store
