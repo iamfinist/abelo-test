@@ -7,6 +7,10 @@ use Smarty\Smarty;
 $rootDir = dirname(__DIR__);
 require $rootDir . '/vendor/autoload.php';
 require $rootDir . '/src/Router.php';
+require $rootDir . '/src/DB.php';
+require $rootDir . '/app/repository/CategoryRepository.php';
+require $rootDir . '/app/service/HomeService.php';
+require $rootDir . '/app/controller/HomeController.php';
 
 $cacheDir = $rootDir . '/var/cache';
 foreach ([$cacheDir . '/compile', $cacheDir . '/cache'] as $dir) {
@@ -23,19 +27,21 @@ $smarty->setEscapeHtml(true);
 
 $smarty->assign('page', [
     'title' => 'Blogy',
-    'tagline' => 'Добро пожаловать!',
     'email' => 'hello@blogy.ru',
     'year' => date('Y'),
 ]);
 
 $router = new Router();
-$router->get('/', 'home.tpl');
+$router->get('/', 'home.tpl', fn(): array => HomeController::index());
 
-$template = $router->dispatch($_SERVER['REQUEST_URI'] ?? '/');
+$route = $router->dispatch($_SERVER['REQUEST_URI'] ?? '/');
 
-if ($template === null) {
+if ($route === null) {
     http_response_code(404);
     $template = '404.tpl';
+} else {
+    $template = $route['template'];
+    $smarty->assign($route['params']);
 }
 
 $smarty->display($template);

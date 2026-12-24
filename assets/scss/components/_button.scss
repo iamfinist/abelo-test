@@ -1,0 +1,16 @@
+@use '../abstracts/variables' as *;
+
+.button {
+    display: inline-block;
+    padding: 0.6rem 1.25rem;
+    border-radius: 8px;
+    background: $footer-bg;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+        opacity: 0.9;
+    }
+}

@@ -24,6 +24,7 @@ COPY --from=vendor /app/vendor ./vendor
 COPY public ./public
 COPY templates ./templates
 COPY src ./src
+COPY app ./app
 COPY migrations ./migrations
 COPY docker/php/blogy.ini "$PHP_INI_DIR/conf.d/blogy.ini"
 

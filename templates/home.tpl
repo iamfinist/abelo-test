@@ -1,9 +1,33 @@
 {extends file="layout.tpl"}
 
 {block name="content"}
-    <section class="welcome" id="welcome">
+    <section class="categories">
         <div class="container">
-            <h1>{$page.tagline}</h1>
+            {foreach $categories as $category}
+                <div class="category">
+                    <div class="category-header">
+                        <h2>{$category.name}</h2>
+                        <p>{$category.description}</p>
+                    </div>
+
+                    <div class="category-articles">
+                        {foreach $category.articles as $article}
+                            <article class="article-card">
+                                <img src="{$article.image}" alt="{$article.name}" loading="lazy">
+                                <div class="article-card-body">
+                                    <h3>{$article.name}</h3>
+                                    <p>{$article.description}</p>
+                                    <time datetime="{$article.published_at|date_format:'%Y-%m-%d'}">{$article.published_at|date_format:'%d.%m.%Y'}</time>
+                                </div>
+                            </article>
+                        {/foreach}
+                    </div>
+
+                    <div class="category-footer">
+                        <a class="button" href="#">Все статьи</a>
+                    </div>
+                </div>
+            {/foreach}
         </div>
     </section>
 {/block}

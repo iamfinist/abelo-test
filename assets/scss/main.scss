@@ -2,7 +2,9 @@
 @use 'abstracts/fonts';
 @use 'components/header';
 @use 'components/footer';
-@use 'pages/welcome';
+@use 'components/category';
+@use 'components/button';
+@use 'pages/not-found';
 
 *,
 *::before,
