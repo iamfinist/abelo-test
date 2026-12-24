@@ -26,7 +26,7 @@
                     </div>
 
                     <div class="category-footer">
-                        <a class="button" href="#">Все статьи</a>
+                        <a class="button" href="/category?id={$category.id}">Все статьи</a>
                     </div>
                 </div>
             {/foreach}

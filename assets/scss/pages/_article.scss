@@ -39,6 +39,11 @@
         background: $surface;
         color: $text;
         font-size: 0.8rem;
+        text-decoration: none;
+
+        &:hover {
+            border-color: $footer-bg;
+        }
     }
 
     &-image {

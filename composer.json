@@ -4,6 +4,11 @@
         "ramsey/uuid": "^4.10",
         "smarty/smarty": "^5.9"
     },
+    "autoload": {
+        "classmap": [
+            "src/"
+        ]
+    },
     "config": {
         "optimize-autoloader": true,
         "sort-packages": true

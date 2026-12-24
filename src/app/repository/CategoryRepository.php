@@ -4,14 +4,42 @@ declare(strict_types=1);
 
 final readonly class CategoryRepository
 {
+    private const int LATEST_ARTICLES = 3;
+
     public function __construct(private PDO $pdo)
     {
     }
 
-    public function findWithLatestArticles(int $limit): array
+    public function findById(int $id): ?array
     {
         $query = $this->pdo->prepare(
-            'WITH ranked_articles AS (
+            'SELECT c.id, c.name, c.description, COUNT(ac.article_id) AS articles_count
+             FROM category c
+             LEFT JOIN article_category ac ON ac.category_id = c.id
+             WHERE c.id = :id
+             GROUP BY c.id'
+        );
+        $query->bindValue(':id', $id, PDO::PARAM_INT);
+        $query->execute();
+
+        $category = $query->fetch(PDO::FETCH_ASSOC);
+
+        if ($category === false) {
+            return null;
+        }
+
+        $category['id'] = (int) $category['id'];
+        $category['articles_count'] = (int) $category['articles_count'];
+
+        return $category;
+    }
+
+    public function findWithLatestArticles(): array
+    {
+        $limit = self::LATEST_ARTICLES;
+
+        $query = $this->pdo->prepare(
+            "WITH ranked_articles AS (
                 SELECT a.id, a.name, a.description, a.image, a.published_at, ac.category_id,
                        ROW_NUMBER() OVER (PARTITION BY ac.category_id ORDER BY a.published_at DESC) AS rn
                 FROM article a
@@ -21,10 +49,9 @@ final readonly class CategoryRepository
                    r.id AS article_id, r.name AS article_name, r.description AS article_description,
                    r.image AS article_image, r.published_at AS article_published_at
             FROM category c
-            INNER JOIN ranked_articles r ON r.category_id = c.id AND r.rn <= :limit
-            ORDER BY c.id, r.published_at DESC'
+            INNER JOIN ranked_articles r ON r.category_id = c.id AND r.rn <= $limit
+            ORDER BY c.id, r.published_at DESC"
         );
-        $query->bindValue(':limit', $limit, PDO::PARAM_INT);
         $query->execute();
 
         $categories = [];

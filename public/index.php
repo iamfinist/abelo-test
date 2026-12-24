@@ -6,15 +6,6 @@ use Smarty\Smarty;
 
 $rootDir = dirname(__DIR__);
 require $rootDir . '/vendor/autoload.php';
-require $rootDir . '/src/Router.php';
-require $rootDir . '/src/DB.php';
-require $rootDir . '/app/repository/CategoryRepository.php';
-require $rootDir . '/app/repository/ArticleRepository.php';
-require $rootDir . '/app/repository/ArticleViewRepository.php';
-require $rootDir . '/app/service/HomeService.php';
-require $rootDir . '/app/service/ArticleService.php';
-require $rootDir . '/app/controller/HomeController.php';
-require $rootDir . '/app/controller/ArticleController.php';
 
 $cacheDir = $rootDir . '/var/cache';
 foreach ([$cacheDir . '/compile', $cacheDir . '/cache'] as $dir) {
@@ -38,6 +29,7 @@ $smarty->assign('page', [
 $router = new Router();
 $router->get('/', 'home.tpl', fn(): array => HomeController::index());
 $router->get('/article', 'article.tpl', fn(): ?array => ArticleController::show());
+$router->get('/category', 'category.tpl', fn(): ?array => CategoryController::show());
 
 $route = $router->dispatch($_SERVER['REQUEST_URI'] ?? '/');
 

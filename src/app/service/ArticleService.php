@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 final readonly class ArticleService
 {
-    private const int SIMILAR_ARTICLES = 3;
-
     public function __construct(
         private ArticleRepository $articleRepository,
         private ArticleViewRepository $articleViewRepository,
@@ -32,6 +30,6 @@ final readonly class ArticleService
 
     public function getSimilarArticles(int $articleId): array
     {
-        return $this->articleRepository->getSimilarArticles($articleId, self::SIMILAR_ARTICLES);
+        return $this->articleRepository->getSimilarArticles($articleId);
     }
 }

@@ -12,7 +12,7 @@
                         <time datetime="{$article.published_at|date_format:'%Y-%m-%d'}">{$article.published_at|date_format:'%d.%m.%Y'}</time>
                         <span class="article-views">Просмотров: {$article.views}</span>
                         {foreach $article.categories as $category}
-                            <span class="article-tag">{$category.name}</span>
+                            <a class="article-tag" href="/category?id={$category.id}">{$category.name}</a>
                         {/foreach}
                     </div>
                 </header>
