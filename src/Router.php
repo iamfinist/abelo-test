@@ -39,9 +39,13 @@ final class Router
             $params = [];
         }
 
+        if ($params === null) {
+            return null;
+        }
+
         return [
             'template' => $route['template'],
-            'params' => $params
+            'params' => $params,
         ];
     }
 

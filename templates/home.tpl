@@ -13,9 +13,11 @@
                     <div class="category-articles">
                         {foreach $category.articles as $article}
                             <article class="article-card">
-                                <img src="{$article.image}" alt="{$article.name}" loading="lazy">
+                                <a href="/article?id={$article.id}">
+                                    <img src="{$article.image}" alt="{$article.name}" loading="lazy">
+                                </a>
                                 <div class="article-card-body">
-                                    <h3>{$article.name}</h3>
+                                    <h3><a href="/article?id={$article.id}">{$article.name}</a></h3>
                                     <p>{$article.description}</p>
                                     <time datetime="{$article.published_at|date_format:'%Y-%m-%d'}">{$article.published_at|date_format:'%d.%m.%Y'}</time>
                                 </div>

@@ -1,6 +1,7 @@
 {
     "require": {
         "php": ">=8.2",
+        "ramsey/uuid": "^4.10",
         "smarty/smarty": "^5.9"
     },
     "config": {
